@@ -1,0 +1,99 @@
+data=migrate({...defaults(),expenses:[{id:'old',name:'test',date,kind:'expense',amount:120,category:'خوراک'}]})
+assert.equal(data.expenses[0].id,'old')
+data.tasks=Array.from({length:12},(_,i)=>({id:uid(),name:'ویستا',group:'ویستا',date,done:i>=3}))
+data.meals.push({date,cal:1760,protein:102})
+assert.equal(summary4(date).p,75)
+assert.equal(summary4(date).protein,102)
+assert.equal(summary4(date).items.length,3)
+for(const view of [todayView,foodView,settingsView,sleepView,reportView2,quickView,moneyView,ledgerView,financeDashboard31,moreView,routinesView,gymView,notesView,assistantView,listsView]){
+ let html=view();assert.ok(html.length>50);assert(!html.includes('NaN'))
+}
+assert.ok(todayView().includes('class="rv4"'))
+assert.ok(moneyView().includes('name="terminal"'))
+assert.ok(settingsView().includes('name="proteinGoal"'))
+assert.equal(days4(period4().a,period4().b).length,7)
+reportRange=30;assert.equal(pParts31(period4().a).day,1)
+custom4=[date,date];assert.equal(period4().pb,shift(date,-1))
+data.tasks[0].done=data.tasks[1].done=true
+assert.ok(summary4(date).award)
+remember4({terminal:'123',merchant:'کافه',category:'قهوه',scope:'ویستا'})
+bankRows=[['تاریخ','مبلغ','پایانه'],[date,'-30000','123']]
+let f=new FormData;for(let [k,v] of Object.entries({date:'0',amount:'1',terminal:'2',unit:'rial'}))f.set(k,v)
+bankMap(f);assert.equal(bankPending[0].amount,3000);assert.equal(bankPending[0].scope,'ویستا')
+data.expenses.push(bankPending[0]);bankMap(f);assert.equal(bankPending.length,0)
+data.prefs.suggest=false;assert.equal(find4({terminal:'123'}),undefined)
+let debt={name:'تست',amount:1000,direction:'debt',date:today()}
+addDebt(data,debt);payDebt(data,{...debt,amount:400});assert.equal(ledgerTotal(data,'debt'),600)
+assert.throws(()=>payDebt(data,{...debt,amount:601}))
+data.budgets=[{category:'خوراک',amount:1000},{category:'خوراک',amount:500,month:monthKey(date)}]
+assert(!budgetHTML(date).includes('تکراری'))
+assert(budgetHTML(shift(date,35)).includes('تکراری'))
+data.prefs.suggest=true
+bankRows=[['تاریخ','مبلغ','شرح'],[date,'-5000','پذیرنده: کافه پایانه: ۱۲۳']]
+f.delete('terminal');f.set('name','2');bankMap(f)
+assert.equal(bankPending[0].scope,'ویستا')
+assert.equal(bankPending[0].merchant,'کافه')
+assert.equal(bankPending[0].terminal,'123')
+assert.equal(pKey31(1405,1,1),'2026-03-21')
+assert.ok(sleepView().includes('پیشنهاد روال'))
+assert.ok(settingsView().includes('id="rem4"'))
+console.log('Ledger, monthly limits, description parsing, Jalali date, sleep and reminder checks OK')
+assert.deepEqual([0,49,50,74,75,89,90,99,100].map(tier),[0,0,1,1,2,2,3,3,4])
+assert.doesNotMatch(todayView(),/مخارج|پول|تومان|بدهی|طلب|درآمد/)
+assert.ok(todayView().includes('data-order'))
+data.prefs.hidden=['gym'];assert(!bodyCards().includes('data-tab="gym"'))
+data.prefs.order=['notes','sleep'];assert.equal(cardOrder()[0],'notes')
+data=migrate(defaults())
+let mk=(k,done=true,w=1)=>({id:uid(),date:k,done,importance:w,name:'چک',group:'ویستا'})
+data.tasks=[mk(date,true,3),mk(date,false)]
+assert.equal(stats(date).p,75)
+data.tasks=[mk(date),mk(shift(date,-2))]
+data.rests=[{date:shift(date,-1),group:'همه'}]
+assert.deepEqual(streakInfo(),{current:2,best:2})
+data.prefs.prizes={start:shift(date,-40),day:10,week:20,month:30}
+data.tasks=days4(shift(date,-40),date).map(d=>mk(d))
+settle()
+let awarded=data.earned.length
+assert.equal(data.earned.filter(x=>x.kind==='day').length,40)
+assert.ok(data.earned.some(x=>x.kind==='week'))
+assert.ok(data.earned.some(x=>x.kind==='month'))
+settle();assert.equal(data.earned.length,awarded)
+data.tasks.at(-1).done=false;settle();assert.equal(data.earned.length,awarded)
+assert.ok(prizeView().includes('صندوق'))
+data.tasks.at(-1).alarm='12:30'
+assert.equal(schedule41(0).length,1)
+data.tasks.at(-1).done=true;assert.equal(schedule41(0).length,0)
+addRoutine('دویدن','باشگاه','check',1)
+let routine=data.routines.at(-1);routine.alarm='20:00'
+assert.equal(schedule41(0).length,35)
+data.logs[date]={[routine.id]:1};assert.equal(schedule41(0).length,34)
+assert(!('expenses' in packet41()))
+assert(!JSON.stringify(packet41()).includes('earned'))
+data.sleep=Array.from({length:3},(_,i)=>({date:shift(date,-i),minutes:450,feel:'سرحال'}))
+assert.equal(typical().min,450)
+data.prefs.delay=23;assert.equal(sleepDelay(),23)
+assert.ok(sleepView().includes('sleepbars'))
+data=migrate(defaults())
+const input=JSON.stringify([{date,amount:900,unit:'toman',kind:'transfer',terminal:'009',doc:'001',name:'اولیه',category:'خوراک',scope:'شخصی'}])
+setRule({terminal:'009',merchant:'پوز',category:'قهوه',name:'عنوان',scope:'ویستا'},true)
+parseImage(input)
+assert.equal(bankPending[0].category,'قهوه');assert.equal(bankPending[0].name,'عنوان')
+assert.equal(bankPending[0].kind,'transfer');assert.equal(bankPending[0].doc,'001')
+bankPending[0].name='فقط یک خرید';global.confirm=()=>true
+commit41()
+assert.equal(data.expenses.at(-1).name,'فقط یک خرید')
+assert.equal(data.merchants[0].title,'عنوان')
+parseImage(input);assert.equal(bankPending.length,0)
+setRule({terminal:'009'},false);assert.equal(data.merchants.length,0)
+assert.throws(()=>parseImage('[{"amount":5}]'))
+console.log('Levels, streak, rewards, cards, alarms, privacy, sleep and bank review OK')
+data=migrate(defaults())
+addRoutine('حرکت','شخصی','check',1)
+data.tasks=[mk(date)]
+for(let k of ['today','routines','prizes','sleep','settings','calendar','quick','report','more','notes','goals','food','gym','debts','lists','assistant','finance31']){
+ tab=k;render();let content=nodes['#app'].innerHTML;assert.ok(content.length>90,k);assert(!content.includes('undefined'),k)
+ if(k==='today'){assert(content.includes('data-kind="tasks"'));assert(content.includes('data-kind="routines"'));assert(!content.includes('مخارج روز'))}
+ if(k==='routines')assert(content.includes('name="importance"'))
+}
+assert(!settingsView().includes('همگام'))
+console.log('Page dispatch + controls OK')
